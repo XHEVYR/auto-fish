@@ -1,34 +1,49 @@
+import os
+import sys
 import time
 import threading
+import configparser
 import cv2
 import mss
 import numpy as np
 from pynput.mouse import Button, Controller as MouseController
 from pynput.keyboard import Key, Listener as KeyboardListener
 
-# ================= KONFIGURASI =================
-HOLD_LEMPAR = 0.05        # Durasi tahan klik untuk melempar (detik). Ubah misal ke 0.8 jika ingin mencoba 'Perfect'
-JEDA_SETELAH_LEMPAR = 1.5 # Jeda aman agar tidak double-click saat pelampung baru meluncur
-INTERVAL_SPAM_KLIK = 0.04 # Kecepatan klik saat minigame (0.04 detik = ~25 klik/detik)
-BATAS_TUNGGU_MAX = 35.0   # Timeout (detik) jika pelampung tidak kunjung disambar / gagal lempar
-BATAS_CHARGE_MAX = 4.0    # Timeout (detik) maksimal tahan klik saat charge bar x1.5
-JEDA_LEPAS_CHARGE = 0.05  # Jeda singkat setelah melepas charge sebelum mulai spam klik
-THRESHOLD = 0.75          # Tingkat kemiripan gambar (0.0 - 1.0)
-THRESHOLD_CHARGE = 0.85   # Tingkat kemiripan gambar khusus charge_ui.png (0.0 - 1.0)
-# ===============================================
+# Tentukan folder utama (aman untuk mode .py maupun .exe / Run as Administrator)
+if getattr(sys, "frozen", False):
+    BASE_DIR = os.path.dirname(os.path.abspath(sys.executable))
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+CONFIG_PATH = os.path.join(BASE_DIR, "config.ini")
+
+# ================= KONFIGURASI DEFAULT =================
+config = configparser.ConfigParser()
+if os.path.exists(CONFIG_PATH):
+    config.read(CONFIG_PATH, encoding="utf-8")
+
+HOLD_LEMPAR = config.getfloat("KONFIGURASI", "hold_lempar", fallback=0.05)
+JEDA_SETELAH_LEMPAR = config.getfloat("KONFIGURASI", "jeda_setelah_lempar", fallback=1.5)
+INTERVAL_SPAM_KLIK = config.getfloat("KONFIGURASI", "interval_spam_klik", fallback=0.04)
+BATAS_TUNGGU_MAX = config.getfloat("KONFIGURASI", "batas_tunggu_max", fallback=35.0)
+BATAS_CHARGE_MAX = config.getfloat("KONFIGURASI", "batas_charge_max", fallback=4.0)
+JEDA_LEPAS_CHARGE = config.getfloat("KONFIGURASI", "jeda_lepas_charge", fallback=0.05)
+THRESHOLD = config.getfloat("KONFIGURASI", "threshold", fallback=0.75)
+THRESHOLD_CHARGE = config.getfloat("KONFIGURASI", "threshold_charge", fallback=0.85)
+# =======================================================
 
 mouse = MouseController()
 running = False
 program_aktif = True
 
-# Muat gambar referensi
-template_cast = cv2.imread("cast_ui.png", cv2.IMREAD_COLOR)
-template_reel = cv2.imread("reel_ui.png", cv2.IMREAD_COLOR)
-template_charge = cv2.imread("charge_ui.png", cv2.IMREAD_COLOR)
+# Muat gambar referensi dari folder yang sama dengan script / .exe
+template_cast = cv2.imread(os.path.join(BASE_DIR, "cast_ui.png"), cv2.IMREAD_COLOR)
+template_reel = cv2.imread(os.path.join(BASE_DIR, "reel_ui.png"), cv2.IMREAD_COLOR)
+template_charge = cv2.imread(os.path.join(BASE_DIR, "charge_ui.png"), cv2.IMREAD_COLOR)
 
 if template_cast is None or template_reel is None or template_charge is None:
     raise FileNotFoundError(
-        "Pastikan 'cast_ui.png', 'reel_ui.png', dan 'charge_ui.png' ada di folder yang sama dengan skrip ini!"
+        "Pastikan 'cast_ui.png', 'reel_ui.png', dan 'charge_ui.png' ada di folder yang sama dengan aplikasi ini!"
     )
 
 

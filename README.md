@@ -19,9 +19,21 @@ Bot otomatisasi memancing untuk game Roblox (seperti *Steal an Egg* atau game me
 
 ---
 
-## 🚀 Panduan Setup Awal (Untuk Pemula / Belum Punya Python)
+## 🚀 Cara Mudah / Plug & Play (Tanpa Install Python) *(Disarankan untuk Pemula)*
 
-Jika Anda belum pernah menggunakan Python atau Git sebelumnya, ikuti langkah-langkah berikut dari awal:
+Anda tidak perlu menginstall Python atau library apapun. Cukup ikuti 3 langkah berikut:
+
+1. Buka halaman **[GitHub Releases](https://github.com/XHEVYR/auto-fish/releases/latest)** dan download file **`AutoFish-Roblox.zip`**.
+2. **Extract / Ekstrak** seluruh isi file `.zip` ke dalam satu folder (pastikan `auto_fish.exe`, `config.ini`, `cast_ui.png`, `charge_ui.png`, dan `reel_ui.png` berada di folder yang sama).
+3. Klik 2x **`auto_fish.exe`** untuk menjalankan bot!
+   - *(Tips: Jika input klik tidak terbaca di Roblox, klik kanan `auto_fish.exe` → **Run as administrator**).*
+   - *(Catatan Antivirus: Jika Windows SmartScreen muncul, klik **More info** → **Run anyway**. Jika Windows Defender memblokir karena file `.exe` hasil compile Python, pilih **Allow on device**).*
+
+---
+
+## 🐍 Panduan Menjalankan dari Source Code (Menggunakan Python)
+
+Jika Anda ingin menjalankan langsung dari file `auto_fish.py` (belum punya Python/Git), ikuti langkah-langkah berikut:
 
 ### Langkah 1: Install Python
 1. Buka situs resmi Python: [python.org/downloads](https://www.python.org/downloads/)
@@ -91,21 +103,22 @@ python auto_fish.py
 
 ---
 
-## ⚙️ Konfigurasi (`auto_fish.py`)
+## ⚙️ Konfigurasi (`config.ini`)
 
-Anda dapat menyesuaikan beberapa pengaturan di bagian atas file `auto_fish.py`:
+Anda dapat menyesuaikan pengaturan bot tanpa perlu mengedit kode Python—cukup buka file **`config.ini`** menggunakan **Notepad**:
 
-```python
-HOLD_LEMPAR = 0.05        # Durasi tahan klik untuk melempar (detik)
-JEDA_SETELAH_LEMPAR = 1.5 # Waktu tunggu setelah melempar sebelum mulai mendeteksi umpan
-INTERVAL_SPAM_KLIK = 0.04 # Kecepatan klik saat minigame (~25 klik/detik)
-BATAS_TUNGGU_MAX = 35.0   # Batas waktu tunggu jika umpan tidak kunjung disambar
-BATAS_CHARGE_MAX = 4.0    # Batas waktu maksimal menahan klik saat charge bar x1.5
-JEDA_LEPAS_CHARGE = 0.05  # Jeda singkat setelah melepas charge sebelum mulai spam klik
-THRESHOLD = 0.75          # Tingkat akurasi kemiripan gambar cast_ui & reel_ui (0.0 - 1.0)
-THRESHOLD_CHARGE = 0.85   # Tingkat akurasi kemiripan gambar khusus charge_ui.png (0.0 - 1.0)
+```ini
+[KONFIGURASI]
+hold_lempar = 0.05
+jeda_setelah_lempar = 1.5
+interval_spam_klik = 0.04
+batas_tunggu_max = 35.0
+batas_charge_max = 4.0
+jeda_lepas_charge = 0.05
+threshold = 0.75
+threshold_charge = 0.85
 ```
-*(Tips: Jika saat charge bar dilepas terlalu cepat atau terlalu lambat mengenai kuning, sesuaikan nilai `THRESHOLD_CHARGE`, misalnya di kisaran `0.78` – `0.88`.)*
+*(Tips: Jika saat charge bar dilepas terlalu cepat atau terlalu lambat mengenai kuning, sesuaikan nilai `threshold_charge`, misalnya di kisaran `0.78` – `0.88`.)*
 
 ---
 
