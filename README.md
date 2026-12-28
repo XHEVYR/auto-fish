@@ -5,9 +5,9 @@ Bot otomatisasi memancing untuk game Roblox (seperti *Steal an Egg* atau game me
 ---
 
 ## 📋 Fitur
-- **Deteksi UI Otomatis**: Mendeteksi saat siap melempar pancingan (`cast_ui.png`) dan saat minigame/ikan menyambar (`reel_ui.png`).
+- **Deteksi UI & Auto Charge (`x1.5`)**: Mendeteksi saat siap melempar pancingan (`cast_ui.png`), menahan klik kiri hingga bar charge menyentuh zona kuning (`charge_ui.png`), lalu melepas klik secara otomatis.
 - **Aman & Efisien**: Tidak melakukan spam klik saat pelampung berada di air agar tidak membatalkan pancingan.
-- **Fast Clicking (Spam Klik)**: Klik cepat otomatis begitu minigame muncul hingga ikan tertangkap.
+- **Fast Clicking (Spam Klik)**: Mendeteksi UI minigame (`reel_ui.png`) dan melakukan klik cepat otomatis hingga ikan tertangkap.
 - **Hotkey Global**: Kontrol mudah menggunakan keyboard (`F6` untuk Start/Pause, `F7` untuk Stop).
 
 ---
@@ -96,20 +96,25 @@ python auto_fish.py
 Anda dapat menyesuaikan beberapa pengaturan di bagian atas file `auto_fish.py`:
 
 ```python
-HOLD_LEMPAR = 0.05        # Durasi tahan klik saat melempar (detik)
+HOLD_LEMPAR = 0.05        # Durasi tahan klik untuk melempar (detik)
 JEDA_SETELAH_LEMPAR = 1.5 # Waktu tunggu setelah melempar sebelum mulai mendeteksi umpan
 INTERVAL_SPAM_KLIK = 0.04 # Kecepatan klik saat minigame (~25 klik/detik)
 BATAS_TUNGGU_MAX = 35.0   # Batas waktu tunggu jika umpan tidak kunjung disambar
-THRESHOLD = 0.75          # Tingkat akurasi kemiripan gambar (0.0 - 1.0)
+BATAS_CHARGE_MAX = 4.0    # Batas waktu maksimal menahan klik saat charge bar x1.5
+JEDA_LEPAS_CHARGE = 0.05  # Jeda singkat setelah melepas charge sebelum mulai spam klik
+THRESHOLD = 0.75          # Tingkat akurasi kemiripan gambar cast_ui & reel_ui (0.0 - 1.0)
+THRESHOLD_CHARGE = 0.85   # Tingkat akurasi kemiripan gambar khusus charge_ui.png (0.0 - 1.0)
 ```
+*(Tips: Jika saat charge bar dilepas terlalu cepat atau terlalu lambat mengenai kuning, sesuaikan nilai `THRESHOLD_CHARGE`, misalnya di kisaran `0.78` – `0.88`.)*
 
 ---
 
 ## 🖼️ Menyesuaikan Gambar Referensi (UI Template)
 Jika UI game Roblox Anda berbeda atau bot gagal mendeteksi gambar:
-1. Ambil screenshot area UI lempar dan simpan sebagai `cast_ui.png`.
-2. Ambil screenshot tombol/ikon saat ikan menyambar dan simpan sebagai `reel_ui.png`.
-3. Pastikan format gambar `.png` dan diletakkan di satu folder yang sama dengan `auto_fish.py`.
+1. Ambil screenshot area UI lempar (*Tahan untuk Melempar*) dan simpan sebagai `cast_ui.png`.
+2. Ambil screenshot bar charge saat hijau tepat menyentuh zona kuning (`x1.5`) dan simpan sebagai `charge_ui.png`.
+3. Ambil screenshot tombol/ikon saat ikan menyambar (*BERHENTI*) dan simpan sebagai `reel_ui.png`.
+4. Pastikan semua file berformat `.png` dan diletakkan di satu folder yang sama dengan `auto_fish.py`.
 
 ---
 
